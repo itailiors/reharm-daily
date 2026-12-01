@@ -24,6 +24,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["--prefix", "C:/Users/itail/Documents/claude-projects/IO_GAMES/StepWise", "run", "dev", "--", "--port", "5182", "--strictPort"],
       "port": 5182
+    },
+    {
+      "name": "walk-design",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["vite", "C:/Users/itail/Documents/claude-projects/IO_GAMES/Walk/design", "--port", "5190", "--strictPort"],
+      "port": 5190
     }
   ]
 }
