@@ -156,7 +156,7 @@ Every game in `brief/games.json` receives a **`480×270` (`16:9`) vector cover (
 | Game | Native Visual Skin Preserved in Cover | Cover Asset |
 | :--- | :--- | :--- |
 | **REHARM** | Midnight obsidian OLED timeline + 4 brass/amber/lavender/coral chord slots | [reharm.svg](file:///C:/Users/itail/Documents/claude-projects/IO_GAMES/ReharmLab-Dailys/assets/covers/reharm.svg) |
-| **CHORD TRENCH** | Abyssal sonar depth scale (`50m–600m`) + illuminated electric piano | [chord-trench.svg](file:///C:/Users/itail/Documents/claude-projects/IO_GAMES/ReharmLab-Dailys/assets/covers/chord-trench.svg) |
+| **CHORD TRENCH** | Bathysphere firing a sonar beam at a chord bulkhead in the trench, depth altimeter (`1,000m–11,000m`) + hull tubes (Hadal Resonance) | [chord-trench.svg](file:///C:/Users/itail/Documents/claude-projects/IO_GAMES/ReharmLab-Dailys/assets/covers/chord-trench.svg) |
 | **STEPWISE** | Engineering grid paper + spruce-teal/terracotta voice-leading ladder (`PAR 3`) | [stepwise.svg](file:///C:/Users/itail/Documents/claude-projects/IO_GAMES/ReharmLab-Dailys/assets/covers/stepwise.svg) |
 | **QUARTET** | Dark studio felt `4×4` sound matrix with solved ochre group & audio glyphs | [quartet.svg](file:///C:/Users/itail/Documents/claude-projects/IO_GAMES/ReharmLab-Dailys/assets/covers/quartet.svg) |
 | **MEND** | Warm analog 4-lane tape console + surgical repair crosshair on sour clash | [mend.svg](file:///C:/Users/itail/Documents/claude-projects/IO_GAMES/ReharmLab-Dailys/assets/covers/mend.svg) |
