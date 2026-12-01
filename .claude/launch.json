@@ -28,7 +28,7 @@
     {
       "name": "walk-design",
       "runtimeExecutable": "npx",
-      "runtimeArgs": ["vite", "C:/Users/itail/Documents/claude-projects/IO_GAMES/Walk/design", "--port", "5190", "--strictPort"],
+      "runtimeArgs": ["vite", "C:/Users/itail/Documents/claude-projects/IO_GAMES/Walk", "--port", "5190", "--strictPort"],
       "port": 5190
     }
   ]
