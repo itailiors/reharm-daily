@@ -7,6 +7,7 @@ import mendCover from '../../assets/covers/mend.svg?url';
 import barlineCover from '../../assets/covers/barline.svg?url';
 import tavdleCover from '../../assets/covers/tavdle.svg?url';
 import makeTheChangesCover from '../../assets/covers/make-the-changes.svg?url';
+import walkCover from '../../assets/covers/walk.svg?url';
 
 export const HUB_URL = 'https://itailiors.github.io/reharm-daily/';
 export const LAB_URL = 'https://itailiors.github.io/reharm-lab/';
@@ -187,6 +188,34 @@ const games: GameCatalogEntry[] = [
       "Opens Reharm Lab's Changes tab directly.",
       'Hear where a chord wants to resolve and play the root movement.',
       'Pure practice: never expires at midnight and never touches your daily streak.',
+    ],
+  },
+  {
+    id: 'walk',
+    name: 'WALK',
+    status: 'live',
+    url: 'https://itailiors.github.io/walk/',
+    cover: walkCover,
+    shareEmoji: '👣',
+    pitch: 'Four bars of changes. Walk a bass line, one note a beat, and land every approach.',
+    archetype: 'Walking-bass logic puzzle',
+    estMinutes: 3,
+    mutedFriendly: 'yes',
+    mutedLabel: 'Silent OK',
+    mutedNote: 'Pure logic on a piano roll; sound is optional.',
+    scoreUnit: 'Takes (1–3) + hints',
+    howToPlay: [
+      'Read the 4 bars of chords and the pinned notes on the 16-beat roll.',
+      'Fill each beat: root on 1, chord tones on 2–3, a half-step approach into the next bar on 4 (SUB or LEAD tags tell you which).',
+      'Walk it: you get 3 takes, and fewer hints earn the Pure walk stamp.',
+    ],
+    storagePrefix: 'walk:',
+    epoch: '2026-12-04',
+    labLinks: [
+      { slug: 'tritone-sub', label: 'Tritone Sub' },
+      { slug: 'diminished-pivot', label: 'Diminished Pivot' },
+      { slug: 'backdoor-dominant', label: 'Backdoor Dominant' },
+      { slug: 'secondary-ii-v', label: 'Secondary ii-V' },
     ],
   },
 ];
