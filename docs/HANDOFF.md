@@ -1,23 +1,23 @@
 # Handoff: Reharm Daily
 
 ## Goal
-Run the Reharm Daily hub (https://itailiors.github.io/reharm-daily/) as one daily sheet for the Reharm music games (REHARM, STEPWISE, MEND, CHORD TRENCH live), linked both ways with each game and Reharm Lab. Next game in development: WALK (sibling repo ../Walk, its own docs/HANDOFF.md).
+Run the Reharm Daily hub (https://itailiors.github.io/reharm-daily/) as one daily sheet for the Reharm music games (REHARM, STEPWISE, MEND, CHORD TRENCH, WALK live; launch of WALK 2026-12-04), linked both ways with each game and Reharm Lab. WALK lives in sibling repo ../Walk (its own docs/HANDOFF.md).
 
 ## Done
 - Earlier: 8ee8207 hub; 7d1dc02 STEPWISE; 73083fa MEND; 8ea729e CHORD TRENCH live; 2026-11-27 blind playtest fixes (docs/playtests/2026-11-27-gemini-blind.md).
 - d527643 Pages actions bumped to Node 24 majors; 7894f4d new CHORD TRENCH cover.
 - 9b92bdd next-game research: docs/research/next-game.md (ranked candidates, full WALK spec, sources), docs/research/next-game-agy-brief.md, notes in research_notes/.
 - 7057d10 walk-design dev server entry in .claude/launch.json.
-- WALK built so far (see ../Walk, c220b57): agy visual layer (Direction C, Daylight Sidewalk) + engine spike, 26 tests.
+- 0c0c02d WALK live on the hub: games.ts entry (id walk, 👣, Silent OK, epoch 2026-12-04, 4 labLinks), assets/covers/walk.svg, `walk:` in the storage listener (main.ts).
+- WALK itself (../Walk): playable UI, audio, daily:v1:walk record, live at https://itailiors.github.io/walk/.
 
 ## In progress
-- .claude/launch.json: uncommitted change points walk-design at the Walk repo root (so public/assets resolves); open /design/preview.html.
-- WALK paper playtest: Itai solves 2–3 days of ../Walk/docs/PAPER_DAYS.md → go/no-go before UI work.
+- Nothing open in this repo for WALK. Games' "next up" cards link to the hub / Lab, not to a specific game, so no per-game edit was needed.
 
 ## Next 3 steps
 1. Phone smoke test on the live sites: play the games, check hub stamps + Copy (clipboard success path never verified on a real device).
 2. Grow REHARM's 33-melody bank before ~2026-12-28, when it starts repeating (next-game.md §1; work goes in itailiors/reharm).
-3. When WALK ships: add its games.ts entry (id walk, 👣, Silent OK, labLinks per spec), assets/covers/walk.svg, name it in the hub intro, and decide TAVDLE's slot.
+3. Open every Reharm Lab `?move=<slug>&from=reharm-daily` link for WALK's 4 slugs by hand (tritone-sub, diminished-pivot, backdoor-dominant, secondary-ii-v), and decide TAVDLE's slot.
 
 ## Decisions and why
 - Product name "Reharm Daily", path /reharm-daily/, Direction A ("The Daily Sheet").
