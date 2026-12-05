@@ -9,5 +9,12 @@ assets_pending: []
 analytics: "GoatCounter reharm-lab.goatcounter.com, path /reharm-daily/ (no data checked yet)"
 next_optimize: ""
 links: ["https://itailiors.github.io/reharm-daily/", "https://github.com/itailiors/reharm-daily"]
+launch:
+  tier: 1
+  goal_tier: 2
+  platforms: [web]
+  next_gate: "Phone smoke test, then open a feedback channel (Tier 2)"
+  next_date: ""
+  owner_action: "Phone smoke test: play the live games; check hub stamps + Copy"
 ---
 WALK is live on the hub (5 live games; launch 2026-12-04). Spec: docs/research/next-game.md. Build lives in ../Walk.
