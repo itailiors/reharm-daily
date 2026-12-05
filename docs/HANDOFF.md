@@ -16,7 +16,7 @@ Run the Reharm Daily hub (https://itailiors.github.io/reharm-daily/) as one dail
 
 ## Next 3 steps
 1. Phone smoke test on the live sites: play the games, check hub stamps + Copy (clipboard success path never verified on a real device).
-2. Grow REHARM's 33-melody bank before ~2026-12-28, when it starts repeating (next-game.md §1; work goes in itailiors/reharm).
+2. REHARM's melody bank is now 66 (33 → 66, itailiors/reharm PR #8, deployed 2026-12-01; selector `bankIndexFor` in reharm src/puzzles/index.ts). It repeats ~2027-01-30: grow it again before then (work goes in itailiors/reharm).
 3. Open every Reharm Lab `?move=<slug>&from=reharm-daily` link for WALK's 4 slugs by hand (tritone-sub, diminished-pivot, backdoor-dominant, secondary-ii-v), and decide TAVDLE's slot.
 
 ## Decisions and why
