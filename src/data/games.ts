@@ -29,7 +29,7 @@ const games: GameCatalogEntry[] = [
     archetype: 'Open-ended reharmonization',
     estMinutes: 3,
     mutedFriendly: 'partly',
-    mutedLabel: 'Muted OK (Partly)',
+    mutedLabel: 'Works muted, partly',
     mutedNote: 'Visual playhead and contour work muted; Rhodes audio recommended.',
     scoreUnit: 'Spice score 0–100 + rarity',
     howToPlay: [
@@ -56,7 +56,7 @@ const games: GameCatalogEntry[] = [
     archetype: 'Real-time chord reading',
     estMinutes: 5,
     mutedFriendly: 'partly',
-    mutedLabel: 'Muted OK (Partly)',
+    mutedLabel: 'Works muted, partly',
     mutedNote: 'Chord symbols, note hints and the live chord readout work muted; Ear-Only mode needs sound.',
     scoreUnit: 'Depth in metres (max 8,750m) + rank',
     howToPlay: [
@@ -142,7 +142,7 @@ const games: GameCatalogEntry[] = [
     archetype: 'Rhythm / meter',
     estMinutes: 2,
     mutedFriendly: 'partly',
-    mutedLabel: 'Muted OK (Partly)',
+    mutedLabel: 'Works muted, partly',
     mutedNote: 'A visual pulse ring works muted, but the groove lives in the audio.',
     scoreUnit: 'Timing accuracy',
     howToPlay: [

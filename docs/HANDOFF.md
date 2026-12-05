@@ -1,42 +1,34 @@
 # Handoff: Reharm Daily
 
 ## Goal
-Run the Reharm Daily hub (https://itailiors.github.io/reharm-daily/) as one daily sheet for the Reharm music games (REHARM, STEPWISE, MEND, CHORD TRENCH, WALK live; launch of WALK 2026-12-04), linked both ways with each game and Reharm Lab. WALK lives in sibling repo ../Walk (its own docs/HANDOFF.md).
+Run the Reharm Daily hub (https://itailiors.github.io/reharm-daily/) as one daily sheet for the Reharm music games (REHARM, STEPWISE, MEND, CHORD TRENCH, WALK live), linked both ways with each game and Reharm Lab. WALK lives in sibling repo ../Walk.
 
 ## Done
-- Earlier: 8ee8207 hub; 7d1dc02 STEPWISE; 73083fa MEND; 8ea729e CHORD TRENCH live; 2026-11-27 blind playtest fixes (docs/playtests/2026-11-27-gemini-blind.md).
-- d527643 Pages actions bumped to Node 24 majors; 7894f4d new CHORD TRENCH cover.
-- 9b92bdd next-game research: docs/research/next-game.md (ranked candidates, full WALK spec, sources), docs/research/next-game-agy-brief.md, notes in research_notes/.
-- 7057d10 walk-design dev server entry in .claude/launch.json.
-- 0c0c02d WALK live on the hub: games.ts entry (id walk, 👣, Silent OK, epoch 2026-12-04, 4 labLinks), assets/covers/walk.svg, `walk:` in the storage listener (main.ts).
-- WALK itself (../Walk): playable UI, audio, daily:v1:walk record, live at https://itailiors.github.io/walk/.
+- Earlier work (hub, STEPWISE, MEND, CHORD TRENCH, WALK live, playtest fixes, next-game research): see git log.
+- 2026-12-05 v2 "light touch" redesign so the hub stops looking AI-made (this branch; see PRODUCT.md, DESIGN.md, docs/design-v2/ for before/after and mocks). Kept the layout, cream/cobalt/red-pen palette and stamp. Changed: Schibsted Grotesk replaces Kalam/Jakarta/JetBrains Mono, live-text wordmark, redrawn favicon, apple-touch icon and og-image, no paper texture or blurred shadows or confetti, sentence-case copy.
+- npm run check: 54 tests pass, build OK.
 
 ## In progress
-- Nothing open in this repo for WALK. Games' "next up" cards link to the hub / Lab, not to a specific game, so no per-game edit was needed.
+- Nothing open in this repo.
 
 ## Next 3 steps
-1. Phone smoke test on the live sites: play the games, check hub stamps + Copy (clipboard success path never verified on a real device).
-2. REHARM's melody bank is now 66 (33 → 66, itailiors/reharm PR #8, deployed 2026-12-01; selector `bankIndexFor` in reharm src/puzzles/index.ts). It repeats ~2027-01-30: grow it again before then (work goes in itailiors/reharm).
-3. Open every Reharm Lab `?move=<slug>&from=reharm-daily` link for WALK's 4 slugs by hand (tritone-sub, diminished-pivot, backdoor-dominant, secondary-ii-v), and decide TAVDLE's slot.
+1. Phone smoke test on the live sites (390 wide, real device): hub stamps, Copy share card, new font rendering. Clipboard success path never verified.
+2. REHARM's melody bank (66) repeats ~2027-01-30: grow it again before then (work goes in itailiors/reharm).
+3. Open every Reharm Lab `?move=<slug>&from=reharm-daily` link for WALK's 4 slugs by hand, and decide TAVDLE's slot. Optionally restyle bridge strip copy in each game to sentence case when they next ship.
 
 ## Decisions and why
-- Product name "Reharm Daily", path /reharm-daily/, Direction A ("The Daily Sheet").
-- design/tokens.css is imported directly by the app, so it stays the single source of truth.
-- Hub streak counts days with >= 1 live daily done; Clean Sheet is a separate lifetime count; Lab practice never counts.
-- Extra hub key daily:v1:hub:seen so a game is stamped Done only once per day.
-- HubStreak.since set on reset so back-fill from REHARM history doesn't undo a reset.
-- GoatCounter uses the Reharm Lab endpoint (reharm-lab.goatcounter.com), loaded at idle, only on *.github.io.
+- Palette stays cream/cobalt (Itai preferred it over a distinct highlighter palette); it overlaps Reharm Lab and The Woodshed, so the hub differs by type, wordmark and copy only.
+- Bridge strip: hub does not own the family look; each game skins it via 8 --bridge-* variables.
+- design/tokens.css is imported by the app: single source of truth. --font-mono is an alias of the grotesk.
+- Share text (src/lib/share.ts) and the " · " scoreLabel split were left alone: they are a data contract with the games, with tests.
+- Hub streak counts days with at least 1 live daily done; Clean Sheet is a separate lifetime count; Lab practice never counts.
 - Planned games launch by flipping status to 'live' and setting url in src/data/games.ts.
-- Games don't count the whole sheet, so their strip says "Daily sheet" rather than a fraction.
-- Next game = WALK (walking-bass logic puzzle; approach notes as implied tritone subs / °7s). It beat FITS and SLASH, which work better as REHARM/STEPWISE modes.
-- Visual workflow for new games: agy (run by Itai in the agy app) builds design/ + public/assets/ from a prompt in the game's docs/AGY_PROMPT.md; Claude builds the logic on its HANDOFF_FOR_LOGIC.md.
 
 ## Gotchas
-- daily:v1:reharm (native record) beats the adapter only when its dateKey is today's local date.
-- The preview pane captures screenshots mid-animation; check computed styles before trusting what you see.
-- Contrast audits right after a theme switch give false failures while transitions run; wait ~1s.
-- Reharm Lab already used a `move` URL param before the bridge; keep it working. Its handling of WALK's slugs is unverified.
-- Blind Gemini playtests need timeout_s ~1500 and "play once, max ~400 words" in the prompt.
-- STEPWISE dev builds accept ?date=YYYY-MM-DD to load another day's puzzle.
-- agy run through the bridge was stopped by Itai: he prefers running agy in its own app, so hand him the prompt file instead.
-- Hub docs/research and research_notes/ are the deep-research output; reports/ is not used.
+- Schibsted Grotesk tabular figures space out punctuation: tabular-nums is applied only to number elements, not body.
+- design/tokens.json, brand-bible.md, ux-spec.md, motion-spec.md and design/preview/ still describe v1.
+- coming-soon-stamp.svg and the icon sprite are unchanged (still v1 art).
+- daily:v1:reharm beats the adapter only when its dateKey is today's local date.
+- Preview pane screenshots can catch animations mid-flight; contrast audits right after a theme switch give false failures.
+- STEPWISE dev builds accept ?date=YYYY-MM-DD. Blind Gemini playtests need timeout_s ~1500.
+- agy: Itai runs it in its own app; hand him the prompt file.

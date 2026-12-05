@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reharm Daily v2 mock</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap">
+<style>
+:root{
+  --paper:#F6E9C9; --card:#FBF3DF; --well:#EAD7AA; --ink:#1E2A78; --ink2:#2F3C8A; --muted:#45508C;
+  --rule:#1E2A78; --hair:#C9B996; --mark:#1E2A78; --mark-ink:#FBF3DF; --pen:#A52213; --warn:#A52213;
+  --font:'Schibsted Grotesk',system-ui,sans-serif;
+}
+[data-theme=dark]{
+  --paper:#1C1916; --card:#25211D; --well:#151210; --ink:#E8DCC4; --ink2:#C7B99E; --muted:#A49781;
+  --rule:#8C7D6B; --hair:#3B342C; --mark:#DFB15B; --mark-ink:#181410; --pen:#F58979; --warn:#F58979;
+}
+*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.45 var(--font);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+.shell{max-width:1040px;margin:0 auto;padding:12px 14px 28px}
+@media(min-width:768px){.shell{padding:28px 32px 48px}}
+/* masthead */
+.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;border-top:6px solid var(--rule);padding-top:10px;border-bottom:1.5px solid var(--rule);padding-bottom:10px}
+.word{font-weight:900;font-size:30px;letter-spacing:-.03em;line-height:.9}
+.word small{display:block;font-weight:600;font-size:13px;letter-spacing:0;color:var(--ink2);margin-top:4px}
+@media(min-width:768px){.word{font-size:44px}}
+.chips{display:flex;gap:6px}
+.chip{min-height:44px;min-width:44px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid var(--rule);border-radius:2px;background:transparent;font:700 14px var(--font);color:var(--ink);font-variant-numeric:tabular-nums}
+/* progress */
+.today{display:flex;flex-direction:column;gap:12px;padding:16px 0 18px;border-bottom:1px solid var(--hair)}
+.today-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.today h2{font-weight:800;font-size:26px;letter-spacing:-.02em;line-height:1.05}
+.today h2 mark{background:none;color:var(--pen);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.today p{color:var(--ink2);font-size:14px;margin-top:4px}
+.btn{min-height:44px;padding:0 16px;border-radius:2px;font:700 15px var(--font);display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--rule);background:transparent;color:var(--ink)}
+.btn.pri{background:var(--ink);color:var(--paper)} .btn.mk{background:var(--mark);color:var(--mark-ink)}
+.btn[disabled]{opacity:.45}
+.cells{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{height:34px;border:1.5px solid var(--rule);border-radius:2px;display:grid;place-items:center;font-weight:800;font-size:12px}
+.cell.done{background:var(--mark);color:var(--mark-ink)}
+.cell.half{background:repeating-linear-gradient(135deg,transparent 0 5px,var(--hair) 5px 7px)}
+.streak{font-weight:800;font-size:15px;white-space:nowrap}
+.streak b{font-size:22px;letter-spacing:-.02em}
+/* sections */
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 10px;border-bottom:1.5px solid var(--rule);padding-bottom:6px}
+.sec h2{font-weight:800;font-size:20px;letter-spacing:-.01em} .sec span{font-size:13px;color:var(--muted);font-weight:500}
+.grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:768px){.grid{grid-template-columns:repeat(2,1fr)}} @media(min-width:1024px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border:1.5px solid var(--rule);border-radius:2px;display:flex;flex-direction:column}
+.cover{aspect-ratio:16/9;border-bottom:1.5px solid var(--rule);overflow:hidden;background:var(--well)} .cover img{width:100%;height:100%;object-fit:cover;display:block}
+.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.title{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.title h3{font-weight:800;font-size:22px;letter-spacing:-.02em}
+.tag{font-size:12.5px;font-weight:700;padding:2px 8px;border:1.5px solid var(--rule);border-radius:99px;white-space:nowrap}
+.tag.new{color:var(--pen);border-color:var(--pen)} .tag.done{background:var(--ink);color:var(--paper)}
+.meta{font-size:13px;color:var(--muted);font-weight:500}
+.pitch{color:var(--ink2);font-size:14px;flex:1}
+.acts{display:flex;gap:8px;margin-top:2px} .acts .btn:first-child{flex:1}
+.card.is-done .title h3{text-decoration:underline;text-decoration-color:var(--pen);text-decoration-thickness:3px;text-underline-offset:4px}
+.card.soon{border-style:dashed;background:transparent}
+.card.soon .cover{filter:grayscale(1);opacity:.55}
+/* sheet */
+.veil{position:fixed;inset:0;background:rgba(16,20,24,.55);display:flex;align-items:flex-end;justify-content:center}
+@media(min-width:768px){.veil{align-items:center}}
+.sheet{width:100%;max-width:480px;background:var(--card);border:1.5px solid var(--rule);border-bottom:0;padding:18px 18px 24px;display:flex;flex-direction:column;gap:14px}
+@media(min-width:768px){.sheet{border-bottom:1.5px solid var(--rule)}}
+.sheet h2{font-weight:800;font-size:24px;letter-spacing:-.02em}
+.sheet .lab{font-size:13px;font-weight:700;color:var(--muted)}
+.share{background:var(--well);border:1.5px solid var(--rule);border-radius:2px;padding:12px 14px;font-weight:600;font-size:15px;line-height:1.6;white-space:pre}
+.lab-chip{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:6px;background:#FBF3DF;border:1.8px solid #1E2A78;color:#1E2A78}
+.lab-chip b{font-size:15px} .lab-chip i{font-style:normal;font-size:12px;font-weight:700;color:#A52213}
+.foot{margin-top:24px;padding-top:12px;border-top:1px solid var(--hair);display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--muted)}
+.foot a{color:var(--ink2);text-decoration:underline;text-underline-offset:3px}
+</style></head>
+<body>
+<div id="root"></div>
+<script>
+const q=new URLSearchParams(location.search); const v=q.get('v')||'board'; if(q.get('t')==='dark')document.documentElement.dataset.theme='dark';
+const games=[['reharm','REHARM','~3 min','Muted works partly','Four bars. One melody. Pick the chords; rarer harmony scores higher.'],
+['chord-trench','CHORD TRENCH','~5 min','Muted works partly','Chord bulkheads sink toward you. Play each one before it hits the threshold.'],
+['stepwise','STEPWISE','~2 min','Silent OK','Morph one chord into another, one voice and one step at a time. Beat Par.'],
+['mend','MEND','~4 min','Needs sound','Today’s groove has four bugs. Find them, fix them, hear it click.'],
+['walk','WALK','~3 min','Silent OK','Four bars of changes. Walk a bass line, one note a beat, and land every approach.']];
+const done=v==='board-done'?[0,2]:[];
+const card=(g,i)=>{const d=done.includes(i);return `<article class="card ${d?'is-done':''}"><div class="cover"><img src="../../assets/covers/${g[0]}.svg" alt=""></div><div class="body"><div class="title"><h3>${g[1]}</h3><span class="tag ${d?'done':'new'}">${d?'Done, 86':'New today'}</span></div><p class="meta">${g[2]}, ${g[3].toLowerCase()}</p><p class="pitch">${g[4]}</p><div class="acts"><button class="btn ${d?'':'pri'}">${d?'Hear and compare':'Play '+g[1]}</button><button class="btn" aria-label="Rules">i</button></div></div></article>`};
+const mast=`<header class="mast"><h1 class="word">Reharm<br>Daily<small>Sheet 11, Sat 5 Dec</small></h1><div class="chips"><button class="chip">Stats</button><button class="chip">?</button></div></header>`;
+const cells=`<div class="cells">${games.map((g,i)=>`<div class="cell ${done.includes(i)?'done':''}">${done.includes(i)?'✓':i+1}</div>`).join('')}</div>`;
+const n=done.length;
+const today=`<section class="today"><div class="today-top"><div><h2>${n?`<mark>${n} of 5</mark> played`:'0 of 5 played'}</h2><p>${n?'3 left on today’s sheet. New sheet in 6h 12m.':'Pick one. Two minutes keeps your streak alive.'}</p></div><div class="streak"><b>${n?3:0}</b> day streak</div></div>${cells}<div style="display:flex;gap:8px"><button class="btn mk" ${n?'':'disabled'}>Share today’s sheet</button></div></section>`;
+const board=`<div class="shell">${mast}${today}<div class="sec"><h2>Today’s sheet</h2><span>${5-n} to play</span></div><div class="grid">${games.map(card).join('')}</div><div class="sec"><h2>Practice in Reharm Lab</h2><span>Doesn’t count toward your streak</span></div><div class="grid"><article class="card"><div class="body"><div class="title"><h3>Make the Changes</h3><span class="tag">Practice</span></div><p class="pitch">Hear and practice root movements and functions in Reharm Lab.</p><div class="acts"><button class="btn">Open in Reharm Lab</button></div></div></article></div><div class="sec"><h2>On the workbench</h2><span>3 coming</span></div><div class="grid"><article class="card soon"><div class="body"><div class="title"><h3>QUARTET</h3><span class="tag">Planned</span></div><p class="pitch">Sixteen sounds, four hidden groups.</p><div class="acts"><button class="btn">Tell me when it’s out</button></div></div></article></div><footer class="foot"><p>Saved on this device only. No account.</p><nav><a>REHARM</a> &nbsp; <a>Reharm Lab</a></nav></footer></div>`;
+const sheet=`<div class="shell" style="opacity:.0"></div><div class="veil"><section class="sheet"><div class="lab">Sheet 11, Sat 5 Dec</div><h2>Today’s sheet</h2><div class="share">Reharm Daily 11
+✓ REHARM 86   ✓ STEPWISE 3/3
+✓ WALK 7/8    · MEND   · CHORD TRENCH
+3 day streak
+itailiors.github.io/reharm-daily</div><button class="btn mk" style="width:100%">Copy</button><div class="lab-chip"><b>Learn the tritone sub in Reharm Lab</b><i>Open Lab ↗</i></div></section></div>`;
+document.getElementById('root').innerHTML=v==='sheet'?`<div style="position:fixed;inset:0;overflow:hidden">${board.replace('class="shell"','class="shell" style="filter:none"')}</div>`+sheet:board;
+</script></body></html>

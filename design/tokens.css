@@ -82,9 +82,9 @@
   --focus-gap: #FBF3DF;
 
   /* Paper Texture & Shadows */
-  --page-texture: var(--texture-paper);
-  --shadow-card: 0 2px 0 var(--card-lip), 0 6px 18px rgba(30, 42, 120, 0.07);
-  --shadow-card-hover: 0 4px 0 var(--card-lip), 0 10px 24px rgba(30, 42, 120, 0.12);
+  --page-texture: none;
+  --shadow-card: 0 2px 0 var(--card-lip);
+  --shadow-card-hover: 0 4px 0 var(--card-lip);
   --shadow-well: inset 0 1px 3px rgba(30, 42, 120, 0.10);
   --shadow-sheet: 0 -8px 32px rgba(30, 42, 120, 0.18);
   --shadow-modal: 0 16px 44px rgba(30, 42, 120, 0.22);
@@ -160,9 +160,9 @@
     --focus-ring: #DFB15B;
     --focus-gap: #25211D;
 
-    --page-texture: var(--texture-brush);
-    --shadow-card: 0 2px 0 var(--card-lip), 0 8px 22px rgba(0, 0, 0, 0.36);
-    --shadow-card-hover: 0 4px 0 var(--card-lip), 0 12px 28px rgba(0, 0, 0, 0.48);
+    --page-texture: none;
+    --shadow-card: 0 2px 0 var(--card-lip);
+    --shadow-card-hover: 0 4px 0 var(--card-lip);
     --shadow-well: inset 0 2px 5px rgba(0, 0, 0, 0.45);
     --shadow-sheet: 0 -10px 36px rgba(0, 0, 0, 0.62);
     --shadow-modal: 0 18px 48px rgba(0, 0, 0, 0.65);
@@ -238,9 +238,9 @@
   --focus-ring: #DFB15B;
   --focus-gap: #25211D;
 
-  --page-texture: var(--texture-brush);
-  --shadow-card: 0 2px 0 var(--card-lip), 0 8px 22px rgba(0, 0, 0, 0.36);
-  --shadow-card-hover: 0 4px 0 var(--card-lip), 0 12px 28px rgba(0, 0, 0, 0.48);
+  --page-texture: none;
+  --shadow-card: 0 2px 0 var(--card-lip);
+  --shadow-card-hover: 0 4px 0 var(--card-lip);
   --shadow-well: inset 0 2px 5px rgba(0, 0, 0, 0.45);
   --shadow-sheet: 0 -10px 36px rgba(0, 0, 0, 0.62);
   --shadow-modal: 0 18px 48px rgba(0, 0, 0, 0.65);
@@ -250,14 +250,11 @@
    Theme-Invariant Foundations: Textures, Typography, Spacing, Radii, Motion
    ============================================================================ */
 :root {
-  /* Paper & Canvas Textures (Inline SVG Fractal Noise) */
-  --texture-paper: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.42  0 0 0 0 0.30  0 0 0 0 0.12  0 0 0 0.085 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  --texture-brush: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='360'><filter id='b'><feTurbulence type='fractalNoise' baseFrequency='0.006 0.32' numOctaves='3' seed='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.92  0 0 0 0 0.80  0 0 0 0 0.60  0 0 0 0.055 0'/></filter><rect width='100%' height='100%' filter='url(%23b)'/></svg>");
-
-  /* Fonts (Google Fonts Bridge: Lab's Kalam + REHARM's Jakarta Sans & JetBrains Mono) */
-  --font-display: 'Kalam', cursive;
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  /* Fonts v2: one grotesk (Schibsted Grotesk) for display, UI and figures. --font-mono kept as an alias
+     so existing rules keep working; numbers use tabular figures instead of a monospace face. */
+  --font-display: 'Schibsted Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Schibsted Grotesk', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Schibsted Grotesk', system-ui, -apple-system, sans-serif;
 
   /* Type Scale */
   --text-xs: 0.6875rem;      /* 11px */
