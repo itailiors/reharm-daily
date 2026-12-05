@@ -5,7 +5,7 @@ import { weekdayInitial, formatShortDate } from '../lib/dates';
 import { lastSevenDays } from '../lib/streak';
 import type { CombinedSharePayload, DailyGameRecord, GameCatalogEntry, HubPrefs } from '../types';
 import { esc, icon } from './dom';
-import { logoPair, mutedPill, statusPill, timePill } from './render';
+import { wordmarkHTML, mutedPill, statusPill, timePill } from './render';
 
 const badgeUrls = import.meta.glob('../../reference/reharm-game/assets/badges/*.svg', {
   eager: true,
@@ -80,7 +80,7 @@ export function detailHTML(snap: BoardSnapshot, g: GameCatalogEntry, waitlisted:
       parts.push(`<div class="status-note">In progress: ${esc(r.progressLabel || r.scoreLabel)}. Pick up where you left off.</div>`);
     }
     parts.push(`<div class="sheet-section"><h3 class="sheet-label">Your stats</h3>${statTiles(g, r)}</div>`);
-    const cta = r.status === 'done' ? 'Hear &amp; compare' : r.status === 'in_progress' ? 'Resume' : 'Play now';
+    const cta = r.status === 'done' ? 'Hear and compare' : r.status === 'in_progress' ? 'Resume' : 'Play now';
     parts.push(`<div class="sheet-actions"><button class="btn-primary btn-lg btn-block" type="button" data-action="launch" data-id="${g.id}">${icon('play')}<span>${cta}</span></button>
       ${g.archiveUrl ? `<a class="text-link" href="${esc(g.archiveUrl)}">Archive ${icon('arrow-right')}</a>` : ''}</div>`);
   } else if (g.status === 'planned') {
@@ -131,7 +131,7 @@ export function statsHTML(snap: BoardSnapshot): string {
       }).join('')}</ul></div>`
     : '';
 
-  return `${sheetHead('Streaks & stats', 'Kept on this device. A day counts when you finish at least one daily.')}
+  return `${sheetHead('Streaks and stats', 'Kept on this device. A day counts when you finish at least one daily.')}
     <div class="kpi-grid">
       <div class="kpi-tile"><div class="kpi-val">🔥 ${s.current}d</div><div class="kpi-lbl">Hub streak</div></div>
       <div class="kpi-tile"><div class="kpi-val">${s.longest}d</div><div class="kpi-lbl">Longest streak</div></div>
@@ -139,7 +139,7 @@ export function statsHTML(snap: BoardSnapshot): string {
       <div class="kpi-tile"><div class="kpi-val">${s.cleanSheets}</div><div class="kpi-lbl">Clean Sheets</div></div>
     </div>
     <div class="sheet-section"><h3 class="sheet-label">Last 7 days</h3><ul class="week-row">${week}</ul>
-      <p class="sheet-sub" style="font-size:12px">${icon('check')} played · brass ring = Clean Sheet (every live daily done)</p></div>
+      <p class="sheet-sub" style="font-size:12px">${icon('check')} played. A brass ring means a clean sheet (every live daily done).</p></div>
     <div class="sheet-section"><h3 class="sheet-label">Per-game ledger</h3>
       <div style="overflow-x:auto"><table class="ledger"><thead><tr><th scope="col">Game</th><th scope="col" class="num">Streak</th><th scope="col" class="num">Best</th><th scope="col" class="num">Played</th></tr></thead><tbody>${rows}</tbody></table></div></div>
     ${shelf}`;
@@ -169,11 +169,11 @@ export function settingsHTML(prefs: HubPrefs, osReduced: boolean, storageBlocked
       <div class="segmented" role="radiogroup" aria-labelledby="audio-label">${audioBtn(false, 'volume-on', 'Sound on')}${audioBtn(true, 'volume-muted', 'Muted default')}</div>
       <p class="setting-desc">Muted default highlights silent-friendly games on the sheet.</p></div>
     <div>
-      <div class="setting-row"><div><div class="setting-title">Reduced motion</div><div class="setting-desc">${osReduced ? 'On because your system asks for reduced motion.' : 'Turns off stamps, slides and confetti.'}</div></div>
+      <div class="setting-row"><div><div class="setting-title">Reduced motion</div><div class="setting-desc">${osReduced ? 'On because your system asks for reduced motion.' : 'Turns off stamps and slides.'}</div></div>
         ${toggle('toggle-motion', prefs.reducedMotion || osReduced, 'Reduced motion', osReduced)}</div>
       <div class="setting-row"><div><div class="setting-title">Hub micro-sounds</div><div class="setting-desc">${prefs.mutedDefault ? 'Off while Muted default is on.' : 'Tiny cues for stamps, bells and copying.'}</div></div>
         ${toggle('toggle-sounds', prefs.uiSounds && !prefs.mutedDefault, 'Hub micro-sounds', prefs.mutedDefault)}</div>
-      <div class="setting-row" style="flex-wrap:wrap"><div><div class="setting-title">Your data</div><div class="setting-desc">${storageBlocked ? 'Storage is blocked: nothing will be kept after this tab closes.' : 'Stored on this device only · 0 KB server data.'}</div></div>
+      <div class="setting-row" style="flex-wrap:wrap"><div><div class="setting-title">Your data</div><div class="setting-desc">${storageBlocked ? 'Storage is blocked: nothing will be kept after this tab closes.' : 'Saved on this device only. Nothing is sent to a server.'}</div></div>
         ${reset}</div>
     </div>`;
 }
@@ -186,7 +186,7 @@ export function introHTML(snap: BoardSnapshot): string {
   const liveList = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names[0] ?? '';
   const liveNote = names.length ? ` (${liveList} ${names.length > 1 ? 'are' : 'is'} live today)` : '';
   return `<div class="sheet-handle" aria-hidden="true"></div>
-    <div class="sheet-head"><span>${logoPair('intro-logo')}</span>
+    <div class="sheet-head"><span>${wordmarkHTML('wordmark-sm')}</span>
       <button class="icon-btn" type="button" data-action="intro-start" aria-label="Close">${icon('close', 'ico')}</button></div>
     <h2 class="sheet-title" id="sheet-title">One daily sheet. Every music puzzle in one place.</h2>
     <ul class="intro-rows">

@@ -3,8 +3,6 @@ import type { BoardSnapshot } from '../lib/board';
 import { formatCountdown, formatShortDate, msUntilLocalMidnight } from '../lib/dates';
 import type { DailyGameRecord, GameCatalogEntry, HubPrefs } from '../types';
 import { esc, icon } from './dom';
-import logoUrl from '../../assets/brand/logo.svg?url';
-import logoDarkUrl from '../../assets/brand/logo-dark.svg?url';
 import comingSoonUrl from '../../assets/covers/coming-soon-stamp.svg?url';
 
 export interface ViewState {
@@ -17,11 +15,9 @@ export interface ViewState {
   stamping: Set<string>;
 }
 
-export { logoUrl, logoDarkUrl };
-
-export function logoPair(cls = 'logo-img'): string {
-  return `<img class="${cls} logo-light" src="${logoUrl}" alt="Reharm Daily" width="268" height="48" />` +
-    `<img class="${cls} logo-dark" src="${logoDarkUrl}" alt="Reharm Daily" width="268" height="48" />`;
+/** Live-text wordmark: an SVG in <img> cannot load the web font. `sub` is an optional second line. */
+export function wordmarkHTML(cls = '', sub = ''): string {
+  return `<span class="wordmark ${cls}">Reharm<br />Daily${sub ? `<span class="wordmark-sub">${esc(sub)}</span>` : ''}</span>`;
 }
 
 export function countdownNow(): string {
@@ -33,7 +29,7 @@ export function bannersHTML(v: ViewState): string {
   const out: string[] = [];
   if (v.storageBlocked && !v.dismissed.has('storage')) {
     out.push(banner('storage', 'shield-alert',
-      "<strong>Private / storage blocked.</strong> All games still play, but streaks and scores won't save after you close this tab."));
+      "<strong>Storage is blocked.</strong> All games still play, but streaks and scores won't save after you close this tab."));
   }
   if (v.offline && !v.dismissed.has('offline')) {
     out.push(banner('offline', 'wifi-off',
@@ -52,10 +48,10 @@ function banner(kind: string, ico: string, html: string): string {
 /* ------------------------------------------------------------------ masthead */
 export function mastheadHTML(v: ViewState): string {
   const { snap } = v;
-  return `<a class="brand-link" href="./" aria-label="Reharm Daily, today's sheet"><h1>${logoPair()}</h1></a>
+  return `<a class="brand-link" href="./" aria-label="Reharm Daily, today's sheet"><h1>${wordmarkHTML()}</h1></a>
     <div class="header-actions">
-      <button class="edition-chip" type="button" data-action="open-stats" aria-label="Edition ${snap.puzzleNo}, ${esc(formatShortDate(snap.todayKey))}. Open stats">
-        <span>#${snap.puzzleNo}</span><span class="edition-date">· ${esc(formatShortDate(snap.todayKey))}</span>
+      <button class="edition-chip" type="button" data-action="open-stats" aria-label="Sheet ${snap.puzzleNo}, ${esc(formatShortDate(snap.todayKey))}. Open stats">
+        <span>Sheet ${snap.puzzleNo}</span><span class="edition-date">${esc(formatShortDate(snap.todayKey))}</span>
       </button>
       <button class="icon-btn" type="button" data-action="open-intro" aria-label="How Reharm Daily works">${icon('info', 'ico')}</button>
       <button class="icon-btn" type="button" data-action="open-settings" aria-label="Settings">${icon('settings', 'ico')}</button>
@@ -71,8 +67,8 @@ export function ritualHTML(v: ViewState, streakTick: boolean): string {
   const { snap } = v;
   const { played, total, allDone } = snap;
   const title = allDone
-    ? `Today · ${played} of ${total} · Clean Sheet ✓`
-    : `Today · ${played} of ${total} played`;
+    ? `${played} of ${total} played: clean sheet`
+    : `${played} of ${total} played today`;
   const prompt = played === 0
     ? 'Pick a puzzle below. Even 2 minutes keeps your streak alive.'
     : allDone
@@ -105,27 +101,19 @@ export function ritualHTML(v: ViewState, streakTick: boolean): string {
 }
 
 /* ------------------------------------------------------------------ celebration */
-const CONFETTI: Array<[number, number, number, number, string]> = [
-  [14, 18, -28, -18, '--wash-blue'], [26, 40, -18, 22, '--wash-mustard'], [44, 12, 16, -24, '--wash-brick'], [58, 48, 26, 20, '--wash-sage'],
-  [74, 20, -22, -26, '--wash-blue'], [85, 34, 24, -18, '--wash-mustard'], [92, 58, 20, 24, '--wash-brick'], [34, 62, -24, 18, '--wash-sage'],
-];
-
 export function celebrationHTML(v: ViewState): string {
   const { snap } = v;
   const done = snap.live.filter((l) => l.record.status === 'done');
   const scores = done.map((l) => l.record.score).filter((s): s is number => s !== null);
-  const avg = scores.length > 1 ? ` · Average ${Math.round(scores.reduce((a, b) => a + b, 0) / scores.length)}` : '';
-  const title = snap.total === 1 ? "Today's sheet is complete!" : `All ${snap.total} puzzles played today!`;
-  const dots = CONFETTI.map(([x, y, dx, dy, c], i) =>
-    `<span class="confetti-dot" style="left:${x}%;top:${y}%;--dx:${dx}px;--dy:${dy}px;background:var(${c});${i % 2 ? 'border-radius:50%;' : ''}"></span>`).join('');
-  return `<div class="confetti-burst" aria-hidden="true">${dots}</div>
-    <div>
-      <div class="clean-stamp">${icon('check-stamp')}<span>CLEAN SHEET ✓</span></div>
+  const avg = scores.length > 1 ? `, average ${Math.round(scores.reduce((a, b) => a + b, 0) / scores.length)}` : '';
+  const title = snap.total === 1 ? "Today's sheet is complete" : `All ${snap.total} puzzles played today`;
+  return `<div>
+      <div class="clean-stamp">${icon('check-stamp')}<span>Clean sheet</span></div>
       <h2 class="celebration-title">${esc(title)}</h2>
-      <p class="celebration-meta">${snap.played} of ${snap.total}${avg} · 🔥 ${snap.streak.current}-day streak · Next sheet in <span class="mono" data-countdown>${countdownNow()}</span></p>
+      <p class="celebration-meta">${snap.played} of ${snap.total}${avg}. ${snap.streak.current}-day streak. Next sheet in <span class="mono" data-countdown>${countdownNow()}</span></p>
     </div>
     <div class="celebration-actions">
-      <button class="btn-primary btn-lg" type="button" data-action="copy-share-direct">${icon('copy')}<span>Copy Combined Share Card</span></button>
+      <button class="btn-primary btn-lg" type="button" data-action="copy-share-direct">${icon('copy')}<span>Copy today's share card</span></button>
       <button class="btn-secondary btn-lg" type="button" data-action="launch" data-id="make-the-changes">${icon('book-open')}<span>Keep practicing in Reharm Lab</span></button>
     </div>`;
 }
@@ -146,16 +134,16 @@ export function statusPill(g: GameCatalogEntry, r: DailyGameRecord | null, waitl
   if (g.status === 'lab') return `<span class="pill pill-lab">${icon('book-open')}Practice</span>`;
   if (!r || r.status === 'new') {
     return waitlisted
-      ? `<span class="pill pill-wish">● New · You asked for this!</span>`
+      ? `<span class="pill pill-wish">● New, you asked for it</span>`
       : `<span class="pill pill-new">● New today</span>`;
   }
   if (r.status === 'in_progress') return `<span class="pill pill-progress">◐ ${esc(r.progressLabel || r.scoreLabel || 'In progress')}</span>`;
-  return `<span class="pill pill-done">${icon('check')}Done${r.scoreLabel ? ` · ${esc(r.scoreLabel.split(' · ')[0])}` : ''}</span>`;
+  return `<span class="pill pill-done">${icon('check')}Done${r.scoreLabel ? `, ${esc(r.scoreLabel.split(' · ')[0])}` : ''}</span>`;
 }
 
 function doneStampText(r: DailyGameRecord): string {
   const head = r.scoreLabel.split(' · ')[0]?.trim();
-  return head ? `DONE · ${head} ✓` : 'DONE ✓';
+  return head ? `Done, ${head}` : 'Done';
 }
 
 export function gameCardHTML(v: ViewState, g: GameCatalogEntry, r: DailyGameRecord | null, index: number, featured = false): string {
@@ -184,7 +172,7 @@ export function gameCardHTML(v: ViewState, g: GameCatalogEntry, r: DailyGameReco
       <button class="btn-icon-only" type="button" data-action="detail" data-id="${g.id}" aria-label="About ${esc(g.name)}">${icon('info', 'ico')}</button>`;
   }
 
-  const practice = g.status === 'lab' ? `<p class="practice-note">PRACTICE · NOT IN DAILY STREAK</p>` : '';
+  const practice = g.status === 'lab' ? `<p class="practice-note">Practice only, not in your daily streak</p>` : '';
 
   return `<article class="game-card" data-game-id="${g.id}" data-status="${dataStatus}"${featured ? ' data-featured="true"' : ''}${stamping ? ' data-stamping="true"' : ''} style="--card-index:${index}" aria-labelledby="title-${g.id}">
     <button class="cover-btn" type="button" data-action="detail" data-id="${g.id}" tabindex="-1" aria-hidden="true">
@@ -222,20 +210,20 @@ export function boardHTML(v: ViewState): string {
     out.push(sectionHead("Today's sheet", `${snap.total - snap.played} remaining`));
     out.push(`<div class="live-grid">${sorted.map((l, i) => gameCardHTML(v, l.game, l.record, i)).join('')}</div>`);
     if (snap.lab) {
-      out.push(sectionHead('Practice inside Reharm Lab', 'Does not affect streak'));
+      out.push(sectionHead('Practice inside Reharm Lab', "Doesn't count toward your streak"));
       out.push(`<div class="launch-grid">${gameCardHTML(v, snap.lab, null, sorted.length)}</div>`);
     }
   }
 
   if (snap.planned.length) {
-    out.push(sectionHead(`On the workbench (${snap.planned.length} upcoming)`, `${notified} notified`));
+    out.push(sectionHead('On the workbench', `${snap.planned.length} coming, ${notified} notified`));
     out.push(`<div class="soon-grid">${snap.planned.map((g, i) => gameCardHTML(v, g, null, i + 2)).join('')}</div>`);
   }
   return out.join('');
 }
 
 export function footerHTML(): string {
-  return `<p>Stored on this device only · no account · no server data</p>
+  return `<p>Saved on this device only. No account, no server.</p>
     <nav aria-label="Family links">
       <a href="https://itailiors.github.io/reharm/">REHARM</a>
       <a href="https://itailiors.github.io/reharm-lab/?from=reharm-daily">Reharm Lab</a>

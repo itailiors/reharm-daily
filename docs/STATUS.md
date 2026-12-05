@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-01
+updated: 2026-12-05
 project: ReharmLab-Dailys
 waiting_on_me: ["Phone smoke test: play the live games; check hub stamps + Copy"]
 urgent: []
@@ -18,3 +18,4 @@ launch:
   owner_action: "Phone smoke test: play the live games; check hub stamps + Copy"
 ---
 WALK is live on the hub (5 live games; launch 2026-12-04). Spec: docs/research/next-game.md. Build lives in ../Walk.
+v2 light-touch redesign (fonts, wordmark, icons, copy) ready in PR; see DESIGN.md. Check new font on a real phone.
