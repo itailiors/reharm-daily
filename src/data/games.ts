@@ -8,6 +8,7 @@ import barlineCover from '../../assets/covers/barline.svg?url';
 import tavdleCover from '../../assets/covers/tavdle.svg?url';
 import makeTheChangesCover from '../../assets/covers/make-the-changes.svg?url';
 import walkCover from '../../assets/covers/walk.svg?url';
+import subsheetCover from '../../assets/covers/subsheet.svg?url';
 
 export const HUB_URL = 'https://itailiors.github.io/reharm-daily/';
 export const LAB_URL = 'https://itailiors.github.io/reharm-lab/';
@@ -216,6 +217,33 @@ const games: GameCatalogEntry[] = [
       { slug: 'diminished-pivot', label: 'Diminished Pivot' },
       { slug: 'backdoor-dominant', label: 'Backdoor Dominant' },
       { slug: 'secondary-ii-v', label: 'Secondary ii-V' },
+    ],
+  },
+  {
+    id: 'subsheet',
+    name: 'SUB SHEET',
+    status: 'live',
+    url: 'https://itailiors.github.io/subsheet/',
+    cover: subsheetCover,
+    shareEmoji: '🎹',
+    pitch: 'Reharmonize five bars of a lead sheet. Land rare moves without clashing with the melody.',
+    archetype: 'Lead-sheet substitution',
+    estMinutes: 4,
+    mutedFriendly: 'partly',
+    mutedLabel: 'Muted OK (Partly)',
+    mutedNote: 'Chart, melody notes and scoring work muted; audition needs sound.',
+    scoreUnit: 'Points out of 500 + moves landed',
+    howToPlay: [
+      "Hear today's 8-bar chart; five bars are highlighted for substitution.",
+      'Pick a substitute chord for each (a single chord or a split bar); the melody must still fit.',
+      'Rarer functional moves score higher; lock all five rounds for your total.',
+    ],
+    storagePrefix: 'subsheet:',
+    epoch: '2026-12-07',
+    labLinks: [
+      { slug: 'tritone-sub', label: 'Tritone Sub' },
+      { slug: 'backdoor-dominant', label: 'Backdoor Dominant' },
+      { slug: 'modal-interchange', label: 'Modal Interchange' },
     ],
   },
 ];
