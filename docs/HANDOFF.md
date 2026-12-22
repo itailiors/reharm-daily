@@ -8,13 +8,16 @@ Run the Reharm Daily hub (https://itailiors.github.io/reharm-daily/) as one dail
 - 2026-12-05 v2 "light touch" redesign so the hub stops looking AI-made (this branch; see PRODUCT.md, DESIGN.md, docs/design-v2/ for before/after and mocks). Kept the layout, cream/cobalt/red-pen palette and stamp. Changed: Schibsted Grotesk replaces Kalam/Jakarta/JetBrains Mono, live-text wordmark, redrawn favicon, apple-touch icon and og-image, no paper texture or blurred shadows or confetti, sentence-case copy.
 - npm run check: 54 tests pass, build OK.
 
-## In progress
-- Nothing open in this repo.
+- 2026-12-22 WHAT'S PLAYING? (branch feat/whats-playing-daily): a one-minute daily game that needs no chords, for people who come from the videos. Hear the bare middle of a note, pick one of three lookalike instruments, buy back the ending, the start and a few more notes for a point each. First card on the hub; its results screen sends players to MEND.
 
-## Next 3 steps
-1. Phone smoke test on the live sites (390 wide, real device): hub stamps, Copy share card, new font rendering. Clipboard success path never verified.
-2. REHARM's melody bank (66) repeats ~2027-01-30: grow it again before then (work goes in itailiors/reharm).
-3. Open every Reharm Lab `?move=<slug>&from=reharm-daily` link for WALK's 4 slugs by hand, and decide TAVDLE's slot. Optionally restyle bridge strip copy in each game to sentence case when they next ship.
+## In progress
+- Nothing open in this repo. WHAT'S PLAYING? went live 2026-12-22 without a check on a real phone (see next step 1).
+
+## Next steps
+1. Play WHAT'S PLAYING? on a phone (sound, iPhone silent switch, Send your score). The weakest last clues are French horn vs bassoon, tuba vs French horn, and grand vs upright piano.
+2. Phone smoke test on the live sites (390 wide, real device): hub stamps, Copy share card, new font rendering. Clipboard success path never verified.
+3. REHARM's melody bank (66) repeats ~2027-01-30: grow it again before then (work goes in itailiors/reharm).
+4. Open every Reharm Lab `?move=<slug>&from=reharm-daily` link for WALK's 4 slugs by hand, and decide TAVDLE's slot. Optionally restyle bridge strip copy in each game to sentence case when they next ship.
 
 ## Decisions and why
 - Palette stays cream/cobalt (Itai preferred it over a distinct highlighter palette); it overlaps Reharm Lab and The Woodshed, so the hub differs by type, wordmark and copy only.

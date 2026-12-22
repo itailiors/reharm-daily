@@ -17,5 +17,6 @@ launch:
   next_date: ""
   owner_action: "Phone smoke test: play the live games; check hub stamps + Copy"
 ---
+WHAT'S PLAYING? (daily sound quiz, lives in this repo) is live as the first card (launch 2026-12-22). See docs/HANDOFF.md.
 WALK is live on the hub (5 live games; launch 2026-12-04). Spec: docs/research/next-game.md. Build lives in ../Walk.
 v2 light-touch redesign (fonts, wordmark, icons, copy) ready in PR; see DESIGN.md. Check new font on a real phone.

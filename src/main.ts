@@ -3,6 +3,7 @@ import './styles/app.css';
 import spriteSvg from '../assets/icons/sprite.svg?raw';
 
 import { CATALOG, HUB_URL } from './data/games';
+import { loadGoatCounter } from './lib/analytics';
 import { playCue, setSoundsEnabled, unlockAudio } from './lib/audio';
 import { loadBoard, type BoardSnapshot } from './lib/board';
 import { getLocalDateKey } from './lib/dates';
@@ -463,19 +464,6 @@ function injectSprite(): void {
   const host = $('sprite-host');
   host.innerHTML = spriteSvg;
   host.querySelector('svg')?.setAttribute('aria-hidden', 'true');
-}
-
-function loadGoatCounter(): void {
-  if (!import.meta.env.PROD || !/\.github\.io$/.test(location.hostname)) return;
-  const add = () => {
-    const s = document.createElement('script');
-    s.async = true;
-    s.dataset.goatcounter = 'https://reharm-lab.goatcounter.com/count';
-    s.src = 'https://gc.zgo.at/count.js';
-    document.body.appendChild(s);
-  };
-  if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(add, { timeout: 4000 });
-  else globalThis.setTimeout(add, 2000);
 }
 
 function handleDeepLink(): void {

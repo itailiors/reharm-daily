@@ -20,6 +20,9 @@ Pushing to `main` deploys via `.github/workflows/deploy.yml` (GitHub Pages, sour
   - `streak.ts`: hub streak + Clean Sheet math; `share.ts`: combined share text
   - `board.ts`: aggregates everything into one snapshot
 - `src/ui/`: HTML string renderers; `src/styles/app.css`: components
+- `whats-playing/index.html`, `src/whats-playing/`: the daily game What's Playing?, a second page of this site at `/reharm-daily/whats-playing/`
+  - `game.ts`: pure rules (daily pick, scoring, streak, share text); `bank.ts`: generated sound list; `player.ts`: audio; `view.ts`: HTML strings
+- `assets/whats-playing/`: its sound clips, made by `tools/whats-playing/`
 - `src/data/games.ts`: the typed catalog (flip a game's `status` to `'live'` and set `url` on launch day)
 
 ## Design sources (read-only inputs)
