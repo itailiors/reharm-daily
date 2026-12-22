@@ -9,6 +9,7 @@ import tavdleCover from '../../assets/covers/tavdle.svg?url';
 import makeTheChangesCover from '../../assets/covers/make-the-changes.svg?url';
 import walkCover from '../../assets/covers/walk.svg?url';
 import subsheetCover from '../../assets/covers/subsheet.svg?url';
+import whatsPlayingCover from '../../assets/covers/whats-playing.svg?url';
 
 export const HUB_URL = 'https://itailiors.github.io/reharm-daily/';
 export const LAB_URL = 'https://itailiors.github.io/reharm-lab/';
@@ -19,6 +20,29 @@ export function labMoveUrl(slug: string): string {
 }
 
 const games: GameCatalogEntry[] = [
+  // First on purpose: it needs no chords, so it is where new players from the videos should land.
+  {
+    id: 'whats-playing',
+    name: "WHAT'S PLAYING?",
+    status: 'live',
+    url: `${HUB_URL}whats-playing/`,
+    cover: whatsPlayingCover,
+    shareEmoji: '🎧',
+    pitch: 'Guitar or harp? You hear a note with parts of it missing. Guess the instrument.',
+    archetype: 'Sound quiz, no music reading',
+    estMinutes: 1,
+    mutedFriendly: 'no',
+    mutedLabel: 'Sound on',
+    mutedNote: 'The whole game is listening; any phone speaker will do.',
+    scoreUnit: 'Points out of 20',
+    howToPlay: [
+      'Play a sound with its start and ending cut off, and pick one of three instruments.',
+      'Stuck? Each clue gives back a missing piece, and the guess is worth one point less.',
+      'Five sounds a day. After each one, compare all three instruments side by side.',
+    ],
+    storagePrefix: 'whats-playing:',
+    epoch: '2026-12-22',
+  },
   {
     id: 'reharm',
     name: 'REHARM',

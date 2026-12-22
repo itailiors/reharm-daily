@@ -1,0 +1,4 @@
+*.pkl
+bank.json
+clips/
+__pycache__/

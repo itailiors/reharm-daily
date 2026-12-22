@@ -7,6 +7,7 @@ import { defineConfig } from 'vitest/config';
 const STATIC_FILES: Record<string, string> = {
   'og-image.jpg': './assets/brand/og-image.jpg',
   'og-image.png': './assets/brand/og-image.png',
+  'og-whats-playing.png': './assets/brand/og-whats-playing.png',
   'apple-touch-icon.png': './assets/brand/apple-touch-icon.png',
   'favicon.svg': './assets/brand/favicon.svg',
 };
@@ -34,6 +35,12 @@ export default defineConfig({
   build: {
     target: 'es2020',
     assetsInlineLimit: 0,
+    rollupOptions: {
+      input: {
+        main: fileURLToPath(new URL('./index.html', import.meta.url)),
+        'whats-playing': fileURLToPath(new URL('./whats-playing/index.html', import.meta.url)),
+      },
+    },
     sourcemap: false,
   },
   test: {

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>What’s playing? A one-minute sound quiz every day</title>
+  <meta name="description" content="Is that a guitar or a harp? You hear a note with parts of it missing. Guess the instrument before you need the clues. Five sounds a day, no reading music." />
+  <meta name="theme-color" content="#F6E9C9" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1C1916" media="(prefers-color-scheme: dark)" />
+  <link rel="canonical" href="https://itailiors.github.io/reharm-daily/whats-playing/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Reharm Daily" />
+  <meta property="og:title" content="What’s playing? Guitar or harp?" />
+  <meta property="og:description" content="You hear a note with parts of it missing. Guess the instrument before you need the clues. Five sounds a day." />
+  <meta property="og:url" content="https://itailiors.github.io/reharm-daily/whats-playing/" />
+  <meta property="og:image" content="https://itailiors.github.io/reharm-daily/og-whats-playing.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="What’s playing? A sound wave with its start and ending inked out" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/svg+xml" href="../assets/brand/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/brand/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap" />
+  <script>
+    try {
+      var p = JSON.parse(localStorage.getItem('daily:v1:hub:prefs') || '{}');
+      if (p.theme === 'light' || p.theme === 'dark') document.documentElement.dataset.theme = p.theme;
+      if (p.reducedMotion === true) document.documentElement.dataset.reducedMotion = 'true';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div id="sprite-host" hidden></div>
+  <main class="wp" id="app"></main>
+  <p class="wp-live" id="live" aria-live="polite"></p>
+  <div class="wp-toast" id="toast" role="status" data-visible="false"></div>
+  <noscript><p>What’s playing? needs JavaScript to play its sounds.</p></noscript>
+  <script type="module" src="../src/whats-playing/main.ts"></script>
+</body>
+</html>

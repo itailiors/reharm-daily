@@ -1,6 +1,6 @@
 # Reharm Daily: product
 
-**What it is.** The front door for the Reharm music games: one daily sheet that lists today's REHARM, CHORD TRENCH, STEPWISE, MEND and WALK, ticks them off from each game's own saved result, keeps a streak, and builds one spoiler-free share card. Also the way into Reharm Lab for practice.
+**What it is.** The front door for the Reharm music games: one daily sheet that lists today's REHARM, CHORD TRENCH, STEPWISE, MEND, WALK, SUB SHEET and WHAT'S PLAYING?, ticks them off from each game's own saved result, keeps a streak, and builds one spoiler-free share card. Also the way into Reharm Lab for practice.
 
 **Who uses it.** Musicians and music students who already play one of the games, arriving from a friend's share link, a game's "back to sheet" strip, or Reharm Lab. Mostly a phone, once a day, often muted on a commute. They want to see what's left today and tap one.
 
