@@ -12,6 +12,10 @@ const STATIC_FILES: Record<string, string> = {
   'favicon.svg': './assets/brand/favicon.svg',
 };
 
+const SITE_URL = 'https://itailiors.github.io/reharm-daily/';
+/** Every page this repo builds, for sitemap.xml. Keep in step with rollupOptions.input below. */
+const PAGES = ['', 'whats-playing/'];
+
 function staticFiles(): Plugin {
   return {
     name: 'reharm-daily-static-files',
@@ -21,6 +25,12 @@ function staticFiles(): Plugin {
         this.emitFile({ type: 'asset', fileName, source: readFileSync(fileURLToPath(new URL(src, import.meta.url))) });
       }
       this.emitFile({ type: 'asset', fileName: 'robots.txt', source: 'User-agent: *\nAllow: /\n' });
+      const urls = PAGES.map((path) => `  <url><loc>${SITE_URL}${path}</loc></url>\n`).join('');
+      this.emitFile({
+        type: 'asset',
+        fileName: 'sitemap.xml',
+        source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}</urlset>\n`,
+      });
       // GitHub Pages: serve files as-is (no Jekyll processing).
       this.emitFile({ type: 'asset', fileName: '.nojekyll', source: '' });
     },

@@ -43,10 +43,26 @@
 
   <main class="daily-shell" id="app" data-roster="launch" data-all-done="false" aria-busy="true">
     <div id="banners"></div>
-    <header class="daily-header" id="masthead"></header>
+    <!-- The masthead and board text below is for crawlers and slow or failed script loads; boot() replaces it.
+         tests/crawlableLinks.test.ts fails if a live game is missing from the list. -->
+    <header class="daily-header" id="masthead"><a class="brand-link" href="./" aria-label="Reharm Daily, today's sheet"><h1><span class="wordmark">Reharm<br />Daily</span></h1></a></header>
     <section class="ritual-card" id="ritual" aria-label="Today's progress"></section>
     <section class="celebration-card" id="celebration" aria-live="polite" data-visible="false"></section>
-    <div class="board" id="board" tabindex="-1"></div>
+    <div class="board" id="board" tabindex="-1">
+      <div class="static-intro">
+        <p>Reharm Daily is one page for a set of short music puzzles that change every day. It shows which ones you have played today and keeps your streak on this device. No account needed.</p>
+        <ul>
+          <li><a href="https://itailiors.github.io/reharm-daily/whats-playing/">WHAT'S PLAYING?</a> Guess the instrument from a note with parts of it missing.</li>
+          <li><a href="https://itailiors.github.io/reharm/">REHARM</a> Pick chords for a four-bar melody. Rarer harmony scores higher.</li>
+          <li><a href="https://itailiors.github.io/chord-trench/">CHORD TRENCH</a> Play each sinking chord before it hits the threshold.</li>
+          <li><a href="https://itailiors.github.io/stepwise/">STEPWISE</a> Turn one chord into another, one voice and one step at a time.</li>
+          <li><a href="https://itailiors.github.io/mend/">MEND</a> Find and fix four wrong spots in a four-bar groove.</li>
+          <li><a href="https://itailiors.github.io/walk/">WALK</a> Write a walking bass line over four bars, one note a beat.</li>
+          <li><a href="https://itailiors.github.io/subsheet/">SUB SHEET</a> Reharmonize five bars of a lead sheet without clashing with the melody.</li>
+        </ul>
+        <p>To practice the same chord moves outside the daily puzzles, open <a href="https://itailiors.github.io/reharm-lab/?from=reharm-daily">Reharm Lab</a>.</p>
+      </div>
+    </div>
     <footer class="daily-footer" id="footer"></footer>
   </main>
 
