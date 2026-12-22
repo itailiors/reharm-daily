@@ -11,7 +11,7 @@ Run the Reharm Daily hub (https://itailiors.github.io/reharm-daily/) as one dail
 - 2026-12-22 WHAT'S PLAYING? (branch feat/whats-playing-daily): a one-minute daily game that needs no chords, for people who come from the videos. Hear the bare middle of a note, pick one of three lookalike instruments, buy back the ending, the start and a few more notes for a point each. First card on the hub; its results screen sends players to MEND.
 
 ## In progress
-- WHAT'S PLAYING? is in a draft pull request. Merging puts it live. Not checked yet: how it looks and sounds on a real phone.
+- Nothing open in this repo. WHAT'S PLAYING? went live 2026-12-22 without a check on a real phone (see next step 1).
 
 ## Next steps
 1. Play WHAT'S PLAYING? on a phone (sound, iPhone silent switch, Send your score). The weakest last clues are French horn vs bassoon, tuba vs French horn, and grand vs upright piano.
