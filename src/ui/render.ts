@@ -159,7 +159,8 @@ export function gameCardHTML(v: ViewState, g: GameCatalogEntry, r: DailyGameReco
   if (g.status === 'live') {
     const label = r?.status === 'done' ? 'Hear &amp; compare' : r?.status === 'in_progress' ? 'Resume' : `Play ${esc(g.name)}`;
     const cls = r?.status === 'done' ? 'btn-secondary' : 'btn-primary';
-    actions = `<button class="${cls} btn-lg" type="button" data-action="launch" data-id="${g.id}">${icon(r?.status === 'in_progress' ? 'arrow-right' : 'play')}<span>${label}</span></button>`;
+    // A real link, so crawlers can follow it and it opens in a new tab; main.ts runs the launch animation on a plain click.
+    actions = `<a class="${cls} btn-lg" href="${esc(g.url)}" data-action="launch" data-id="${g.id}">${icon(r?.status === 'in_progress' ? 'arrow-right' : 'play')}<span>${label}</span></a>`;
     // "Learn move" opens the same detail sheet as (i), so it replaces it rather than wrapping a third button.
     if (r?.status === 'done' && r.labMove) {
       actions += `<button class="btn-secondary" type="button" data-action="detail" data-id="${g.id}" aria-label="Learn move, plus ${esc(g.name)} rules and stats">${icon('book-open')}<span>Learn move</span></button>`;
@@ -168,7 +169,7 @@ export function gameCardHTML(v: ViewState, g: GameCatalogEntry, r: DailyGameReco
     actions = `<button class="btn-secondary bell-btn" type="button" data-action="bell" data-id="${g.id}" aria-pressed="${waitlisted}" aria-label="${waitlisted ? `Reminder on for ${esc(g.name)}` : `Notify me when ${esc(g.name)} launches`}">
         ${icon(waitlisted ? 'bell-check' : 'bell')}<span>${waitlisted ? 'Notified ✓' : 'Notify me'}</span></button>`;
   } else {
-    actions = `<button class="btn-secondary btn-lg" type="button" data-action="launch" data-id="${g.id}">${icon('external-link')}<span>Open in Reharm Lab</span></button>
+    actions = `<a class="btn-secondary btn-lg" href="${esc(g.url)}" data-action="launch" data-id="${g.id}">${icon('external-link')}<span>Open in Reharm Lab</span></a>
       <button class="btn-icon-only" type="button" data-action="detail" data-id="${g.id}" aria-label="About ${esc(g.name)}">${icon('info', 'ico')}</button>`;
   }
 

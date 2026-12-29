@@ -492,6 +492,11 @@ function boot(): void {
       return;
     }
     const btn = target.closest<HTMLElement>('[data-action]');
+    if (btn instanceof HTMLAnchorElement) {
+      // Leave "open in new tab/window" clicks to the browser.
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+    }
     if (btn && !(btn as HTMLButtonElement).disabled) onAction(btn);
   });
   document.addEventListener('keydown', (e) => {
